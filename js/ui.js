@@ -16,7 +16,7 @@
     for (const [u, n] of UNITS) if (x >= u) { const v = x / u; const s = v < 10 ? v.toFixed(2) : v < 100 ? v.toFixed(1) : Math.floor(v).toString(); return s.replace('.', ',') + ' ' + n; }
   }
   function fmtTime(sec) { sec = Math.round(sec); const h = Math.floor(sec / 3600), m = Math.floor(sec % 3600 / 60), s = sec % 60;
-    if (h) return h + ' h ' + (m ? m + ' min' : ''); if (m) return m + ' min' + (s && m < 10 ? ' ' + s + ' s' : ''); return s + ' s'; }
+    if (h) return h + ' h' + (m ? ' ' + m + ' min' : ''); if (m) return m + ' min' + (s && m < 10 ? ' ' + s + ' s' : ''); return s + ' s'; }
 
   // ---------- stav ----------
   let S, firstRun = false;
