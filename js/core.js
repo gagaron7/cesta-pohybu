@@ -2,9 +2,9 @@
 (function (root) {
   const D = root.CPD;
   const T = {
-    C0: 10, CR: +(globalThis.process&&process.env.CR||8.5),        // základní cena stupně a poměr mezi stupni
-    I0: 0.5, IR: +(globalThis.process&&process.env.IR||5),       // základní příjem a poměr
-    GROW: +(globalThis.process&&process.env.GROW||1.14), GROW_DEEP: 1.18,
+    C0: 10, CR: 8.5,        // základní cena stupně a poměr mezi stupni
+    I0: 0.5, IR: 5,       // základní příjem a poměr
+    GROW: 1.14, GROW_DEEP: 1.18,
     MS: [10, 25, 50, 75, 100, 150, 200, 250, 300, 400, 500, 600, 700, 800, 900, 1000],
     SYN: 0.05,              // hluboká cesta: +5 % za úroveň pro obě disciplíny široké cesty
     DEEP_REQ: 25,

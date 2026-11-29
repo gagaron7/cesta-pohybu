@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Cesta pohybu</title>
+<meta name="description" content="Oddychová idle hra o pohybu inspirovaná širokou a hlubokou cestou Human Movement Studies.">
+<meta name="theme-color" content="#e6f4f1">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Cesta pohybu">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="app">
+  <header class="hud">
+    <div class="hud-main">
+      <div class="energy"><span class="bolt">⚡</span><span id="energy">0</span></div>
+      <div class="rate"><span id="rate">0</span> za sekundu<span id="flowtag" class="flowtag"></span></div>
+    </div>
+    <div class="hud-btns">
+      <button id="btn-sound" class="icon-btn" aria-label="Zvuk">🔊</button>
+      <button id="btn-fs" class="icon-btn" aria-label="Celá obrazovka">⛶</button>
+    </div>
+  </header>
+
+  <section id="stage" aria-label="Strom pohybu – ťukni pro energii">
+    <canvas id="tree"></canvas>
+    <div id="goal" class="goal"></div>
+    <div id="rankchip" class="rankchip"></div>
+    <div class="flow"><div id="flowbar" class="flowbar"></div><span class="flowlabel">Flow</span></div>
+    <div id="pops"></div>
+    <div id="taphint" class="taphint">Ťukej na strom ✨</div>
+  </section>
+
+  <main id="panel">
+    <div id="buybar" class="buybar">
+      <span class="buylabel">Nákup</span>
+      <button data-mode="1" class="seg on">×1</button><button data-mode="10" class="seg">×10</button><button data-mode="max" class="seg">MAX</button>
+    </div>
+    <div id="list"></div>
+  </main>
+
+  <nav class="tabs">
+    <button data-tab="wide" class="tab on"><span class="ti">🌿</span><span>Široká</span><i class="dot"></i></button>
+    <button data-tab="deep" class="tab"><span class="ti">🌱</span><span>Hluboká</span><i class="dot"></i></button>
+    <button data-tab="ups" class="tab"><span class="ti">🎒</span><span>Pomůcky</span><i class="dot"></i></button>
+    <button data-tab="atlas" class="tab"><span class="ti">📖</span><span>Atlas</span><i class="dot"></i></button>
+    <button data-tab="season" class="tab"><span class="ti">🏅</span><span>Sezóna</span><i class="dot"></i></button>
+  </nav>
+</div>
+
+<div id="toasts"></div>
+<div id="modal" class="modal hidden" role="dialog" aria-modal="true"><div class="sheet" id="sheet"></div></div>
+
+<script src="js/data.js"></script>
+<script src="js/core.js"></script>
+<script src="js/ui.js"></script>
+<script>
+if ('serviceWorker' in navigator && location.protocol !== 'file:') navigator.serviceWorker.register('sw.js').catch(() => {});
+</script>
+</body>
+</html>
